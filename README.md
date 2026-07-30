@@ -16,13 +16,13 @@ A responsive web application designed for a nickel mining company to manage flee
 
 The database contains the following pre-seeded test accounts:
 
-| Username | Password | Full Name | Role | Level / Designation |
-| :--- | :--- | :--- | :--- | :--- |
-| admin | admin123 | Administrator Pool | admin | Fleet & Booking Creator |
-| approver1 | approver123 | John Doe | approver | Level 1 Supervisor |
-| approver2 | approver123 | Jane Smith | approver | Level 2 Manager |
-| approver_spv2 | approver123 | David Lee | approver | Level 1 Supervisor (Alt) |
-| approver_mgr2 | approver123 | Sarah Connor | approver | Level 2 Manager (Alt) |
+| Username      | Password    | Full Name          | Role     | Level / Designation      |
+| :------------ | :---------- | :----------------- | :------- | :----------------------- |
+| admin         | admin123    | Administrator Pool | admin    | Fleet & Booking Creator  |
+| approver1     | approver123 | John Doe           | approver | Level 1 Supervisor       |
+| approver2     | approver123 | Jane Smith         | approver | Level 2 Manager          |
+| approver_spv2 | approver123 | David Lee          | approver | Level 1 Supervisor (Alt) |
+| approver_mgr2 | approver123 | Sarah Connor       | approver | Level 2 Manager (Alt)    |
 
 Note: New accounts can be created using the "Create an Account" link on the login page.
 
@@ -31,11 +31,14 @@ Note: New accounts can be created using the "Create an Account" link on the logi
 ## Installation and Execution Guide
 
 ### 1. Open the Project Folder
+
 Open VS Code, select File -> Open Folder... and select this project directory:
 `C:\Users\Austin\SWE\VehicleManagement`
 
 ### 2. Configure MySQL
+
 The database connection in `db.php` is configured to connect to MySQL with:
+
 - Host: 127.0.0.1
 - Username: root
 - Password: (empty)
@@ -43,6 +46,7 @@ The database connection in `db.php` is configured to connect to MySQL with:
 On first execution, the system automatically creates the database `vehicle_management`, generates the tables, and seeds the sample data.
 
 ### 3. Start the Web Server
+
 Open the VS Code Terminal and start PHP's built-in web server using the custom `php.ini` file (which enables the MySQL and SQLite extensions):
 
 ```bash
@@ -50,6 +54,7 @@ php -c php.ini -S localhost:8000
 ```
 
 ### 4. Access the Application
+
 Open your web browser and go to:
 [http://localhost:8000](http://localhost:8000)
 
@@ -157,7 +162,7 @@ sequenceDiagram
     actor Approver1 as Level 1 Supervisor
     actor Approver2 as Level 2 Manager
     participant System as App System
-    database DB as MySQL Database
+    participant DB as MySQL Database
 
     Admin->>System: Input Booking (select vehicle, driver, Approver 1, Approver 2)
     System->>DB: Save Booking with status = pending
@@ -188,5 +193,6 @@ sequenceDiagram
 ## Activity Logging
 
 The application logs actions performed by users to ensure transparency and accountability. Logs can be inspected in:
+
 - Dashboard: Recent system activities are listed at the bottom of the index page.
 - System Logs: Dedicated interface (Admin only) with search and filter capabilities.
